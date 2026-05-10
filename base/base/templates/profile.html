@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Profilul Meu</h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <!-- Aici va apărea avatarul mai târziu -->
+                        <div class="bg-secondary rounded-circle d-inline-block" style="width: 100px; height: 100px; line-height: 100px; color: white; font-size: 40px;">
+                            {{ user.email|first|upper }}
+                        </div>
+                    </div>
+                    
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Email:</strong> {{ user.email }}</li>
+                        <li class="list-group-item"><strong>Nume:</strong> {{ user.first_name }} {{ user.last_name }}</li>
+                        <li class="list-group-item"><strong>Rol:</strong> <span class="badge bg-info text-dark">{{ user.role }}</span></li>
+                        <li class="list-group-item"><strong>Bio:</strong> {{ user.bio|default:"Nu ai adăugat un bio încă." }}</li>
+                    </ul>
+
+                    <div class="mt-4 text-center">
+                        <form action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">Ieșire din cont (Logout)</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
